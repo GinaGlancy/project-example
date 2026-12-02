@@ -27,4 +27,10 @@ describe('VolumeSlider Component', () => {
     render(<VolumeSlider label="Volumen" />);
     expect(screen.getByText('Volumen')).toBeInTheDocument();
   });
+
+  it('debe iniciar en 80 cuando defaultValue es 80', () => {
+    render(<VolumeSlider label="Volumen" defaultValue={80} />);
+    const slider = screen.getByRole('slider');
+    expect(slider).toHaveAttribute('aria-valuenow', '80');
+  });
 });
